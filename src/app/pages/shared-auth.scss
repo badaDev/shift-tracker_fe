@@ -1,0 +1,87 @@
+.auth-page {
+  align-items: center;
+  background:
+    radial-gradient(circle at top left, rgba(16, 185, 129, 0.24), transparent 32rem),
+    linear-gradient(145deg, var(--navy), #12233d 54%, #063b34);
+  display: grid;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.auth-panel {
+  background: rgba(250, 250, 249, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 1.75rem;
+  box-shadow: 0 2rem 5rem rgba(15, 23, 42, 0.28);
+  margin: auto;
+  max-width: 29rem;
+  padding: 1.35rem;
+  width: min(100%, 29rem);
+}
+
+.auth-brand {
+  align-items: center;
+  background: var(--navy);
+  border-radius: 1rem;
+  color: var(--emerald);
+  display: grid;
+  font-weight: 900;
+  height: 3.15rem;
+  margin-bottom: 1.25rem;
+  place-items: center;
+  width: 3.15rem;
+}
+
+.eyebrow {
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 0.98;
+  margin: 0;
+}
+
+.lede {
+  color: var(--slate);
+  line-height: 1.6;
+  margin: 1rem 0 1.5rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.auth-link {
+  color: var(--slate);
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+.auth-link a {
+  color: var(--emerald);
+  font-weight: 900;
+}
+
+@media (min-width: 560px) {
+  .auth-panel {
+    padding: 2rem;
+  }
+
+  .field-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

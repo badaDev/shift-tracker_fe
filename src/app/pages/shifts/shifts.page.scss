@@ -1,0 +1,133 @@
+.intro,
+.filters-card,
+.shifts-section {
+  display: grid;
+  gap: 1rem;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  margin: 0.75rem 0 0;
+}
+
+form,
+.filters-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.list-toolbar {
+  align-items: stretch;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.list-toolbar h3 {
+  color: var(--navy);
+  margin: 0 0 0.25rem;
+}
+
+.field-grid,
+.shift-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.shift-card {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.shift-header {
+  align-items: start;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+}
+
+.date-chip {
+  background: var(--mint);
+  border-radius: 999px;
+  color: var(--emerald);
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 0.65rem;
+  padding: 0.4rem 0.65rem;
+}
+
+h3 {
+  color: var(--navy);
+  margin: 0 0 0.25rem;
+}
+
+.key-grid,
+.detail-list {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: 1fr;
+}
+
+.key-grid div,
+.detail-list div {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem;
+}
+
+.key-grid .total-pay,
+.detail-list .total-pay {
+  background: var(--navy);
+  border-color: var(--navy);
+  grid-column: 1 / -1;
+}
+
+.key-grid span,
+.detail-list span {
+  color: var(--slate);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.key-grid strong,
+.detail-list strong {
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.total-pay span,
+.total-pay strong {
+  color: white;
+}
+
+@media (min-width: 720px) {
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  .field-grid,
+  .shift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list-toolbar {
+    align-items: center;
+    grid-template-columns: 1fr auto;
+  }
+
+  .key-grid,
+  .detail-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters-form {
+    align-items: end;
+    grid-template-columns: 1fr 1fr auto;
+  }
+}

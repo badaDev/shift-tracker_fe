@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div>
+    <p class="eyebrow">ShiftPay Tracker</p>
+    <h1>Track shifts. Know your pay.</h1>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="user-pill">
+      <span>{{ displayName }}</span>
+      <small>{{ currentUser()?.email }}</small>
+    </div>
+
+    <button class="icon-button" type="button" aria-label="Log out" (click)="logout()">
+      <span>Logout</span>
+    </button>
+  </div>
+</header>

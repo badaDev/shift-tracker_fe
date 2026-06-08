@@ -1,0 +1,33 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <div class="auth-brand">SP</div>
+    <p class="eyebrow">Welcome back</p>
+    <h1>Sign in to your shift wallet.</h1>
+    <p class="lede">Track hours, overtime, and pay without losing the thread.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Email
+        <input formControlName="email" type="email" placeholder="test@example.com" />
+      </label>
+
+      <label>
+        Password
+        <input formControlName="password" type="password" placeholder="password123" />
+      </label>
+
+      @if (errorMessage) {
+        <p class="form-error">{{ errorMessage }}</p>
+      }
+
+      <button class="button button-primary" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Log in' }}
+      </button>
+    </form>
+
+    <p class="auth-link">
+      New here?
+      <a routerLink="/register">Create an account</a>
+    </p>
+  </section>
+</main>

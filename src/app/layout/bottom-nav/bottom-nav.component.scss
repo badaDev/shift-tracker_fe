@@ -1,0 +1,37 @@
+.bottom-nav {
+  align-items: center;
+  backdrop-filter: blur(18px);
+  background: rgba(250, 250, 249, 0.92);
+  border-top: 1px solid var(--border);
+  bottom: 0;
+  display: grid;
+  gap: 0.35rem;
+  grid-template-columns: repeat(3, 1fr);
+  left: 0;
+  padding: 0.6rem 0.8rem calc(0.65rem + env(safe-area-inset-bottom));
+  position: fixed;
+  right: 0;
+  z-index: 20;
+}
+
+a {
+  border-radius: 0.9rem;
+  color: var(--slate);
+  font-size: 0.78rem;
+  font-weight: 800;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.35rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+a.active {
+  background: var(--navy);
+  color: white;
+}
+
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none;
+  }
+}

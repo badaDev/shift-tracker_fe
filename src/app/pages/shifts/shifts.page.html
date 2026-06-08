@@ -1,0 +1,302 @@
+<div class="page-stack">
+  <section class="card intro">
+    <div>
+      <span class="badge badge-warning">Shifts</span>
+      <h2>Log time, breaks, overtime, and payment status.</h2>
+      <p class="muted">Create shifts from your companies and review shift-level estimated pay.</p>
+    </div>
+  </section>
+
+  <section class="list-toolbar">
+    <div>
+      <h3>Your shifts</h3>
+      <p class="muted">{{ shifts.length }} logged shifts</p>
+    </div>
+    <button
+      class="button button-primary"
+      type="button"
+      [disabled]="loadingCompanies || !companies.length"
+      (click)="openFormModal()"
+    >
+      Add Shift
+    </button>
+  </section>
+
+  @if (!loadingCompanies && !companies.length) {
+    <section class="card empty-card">
+      <span class="empty-icon">SP</span>
+      <h3>Create a company first</h3>
+      <p class="muted">
+        Shifts need hourly and overtime rates, so add a company before logging time.
+      </p>
+    </section>
+  }
+
+  @if (successMessage && !isFormModalOpen) {
+    <p class="form-success">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage && !isFormModalOpen) {
+    <p class="form-error">{{ errorMessage }}</p>
+  }
+
+  <section class="card filters-card">
+    <div class="section-heading">
+      <h3>Filters</h3>
+      <button class="text-button" type="button" (click)="clearFilters()">Clear</button>
+    </div>
+
+    <form class="filters-form" [formGroup]="filtersForm" (ngSubmit)="applyFilters()">
+      <label>
+        Company
+        <select formControlName="companyId">
+          <option value="">All companies</option>
+          @for (company of companies; track company.id) {
+            <option [value]="company.id">{{ company.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Payment status
+        <select formControlName="paymentStatus">
+          <option value="">All statuses</option>
+          <option value="PENDING">Pending</option>
+          <option value="PAID">Paid</option>
+        </select>
+      </label>
+
+      <button class="button button-primary" type="submit">Apply</button>
+    </form>
+  </section>
+
+  <section class="shifts-section">
+    @if (loadingShifts) {
+      <article class="card state-card">
+        <div class="skeleton-list" aria-label="Loading shifts">
+          <span class="skeleton-line short"></span>
+          <span class="skeleton-block"></span>
+          <span class="skeleton-block"></span>
+          <p class="muted">Loading shifts...</p>
+        </div>
+      </article>
+    } @else if (!shifts.length) {
+      <article class="card empty-card">
+        <span class="empty-icon">SP</span>
+        <h3>No shifts yet</h3>
+        <p class="muted">Create your first shift to see hours and estimated pay.</p>
+      </article>
+    } @else {
+      <div class="shift-grid">
+        @for (shift of shifts; track shift.id) {
+          <article class="card shift-card">
+            <div class="shift-header">
+              <div>
+                <span class="date-chip">{{ formatDate(shift.date) }}</span>
+                <h3>{{ getCompanyName(shift) }}</h3>
+                <p class="muted">{{ formatHours(shift.totalHours) }} hrs</p>
+              </div>
+              <span
+                class="badge"
+                [class.badge-success]="shift.paymentStatus === 'PAID'"
+                [class.badge-warning]="shift.paymentStatus === 'PENDING'"
+              >
+                {{ shift.paymentStatus }}
+              </span>
+            </div>
+
+            <div class="key-grid">
+              <div>
+                <span>Shift estimated pay</span>
+                <strong>{{ formatMoney(shift.totalPay) }}</strong>
+              </div>
+              <div>
+                <span>Total hours</span>
+                <strong>{{ formatHours(shift.totalHours) }} hrs</strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="text-button" type="button" (click)="openDetailsModal(shift)">
+                View Details
+              </button>
+              <button
+                class="text-button"
+                type="button"
+                (click)="
+                  updatePaymentStatus(shift, shift.paymentStatus === 'PAID' ? 'PENDING' : 'PAID')
+                "
+                [disabled]="updatingPaymentShiftId === shift.id"
+              >
+                {{
+                  updatingPaymentShiftId === shift.id
+                    ? 'Updating...'
+                    : shift.paymentStatus === 'PAID'
+                      ? 'Mark pending'
+                      : 'Mark paid'
+                }}
+              </button>
+              <button class="text-button" type="button" (click)="editShift(shift)">Edit</button>
+              <button
+                class="text-button danger"
+                type="button"
+                [disabled]="deletingShiftId === shift.id"
+                (click)="deleteShift(shift)"
+              >
+                {{ deletingShiftId === shift.id ? 'Deleting...' : 'Delete' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>
+
+@if (isFormModalOpen) {
+  <div class="modal-backdrop" role="presentation" (click)="closeFormModal()">
+    <section
+      class="modal-panel"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="editingShiftId ? 'Edit shift' : 'Add shift'"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-warning">Shift</span>
+          <h3>{{ editingShiftId ? 'Edit shift' : 'Add shift' }}</h3>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" (click)="closeFormModal()">
+          &times;
+        </button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>
+          Company
+          <select formControlName="companyId">
+            <option value="">
+              {{ loadingCompanies ? 'Loading companies...' : 'Select company' }}
+            </option>
+            @for (company of companies; track company.id) {
+              <option [value]="company.id">{{ company.name }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="field-grid">
+          <label>
+            Date
+            <input formControlName="date" type="date" />
+          </label>
+
+          <label>
+            Break minutes
+            <input formControlName="breakMinutes" type="number" min="0" step="1" />
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label>
+            Start time
+            <input formControlName="startTime" type="time" />
+          </label>
+
+          <label>
+            End time
+            <input formControlName="endTime" type="time" />
+          </label>
+        </div>
+
+        <label>
+          Break type
+          <select formControlName="breakType">
+            <option value="UNPAID">Unpaid</option>
+            <option value="PAID">Paid</option>
+          </select>
+        </label>
+
+        @if (errorMessage) {
+          <p class="form-error">{{ errorMessage }}</p>
+        }
+
+        <div class="modal-actions">
+          <button class="button button-primary" type="submit" [disabled]="savingShift">
+            {{ savingShift ? 'Saving...' : editingShiftId ? 'Update shift' : 'Create shift' }}
+          </button>
+          <button class="text-button" type="button" (click)="closeFormModal()">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </div>
+}
+
+@if (isDetailsModalOpen && selectedShift) {
+  <div class="modal-backdrop" role="presentation" (click)="closeDetailsModal()">
+    <section
+      class="modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shift details"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-warning">Details</span>
+          <h3>{{ getCompanyName(selectedShift) }}</h3>
+        </div>
+        <button class="modal-close" type="button" aria-label="Close" (click)="closeDetailsModal()">
+          &times;
+        </button>
+      </div>
+
+      <div class="detail-list">
+        <div>
+          <span>Date</span>
+          <strong>{{ formatDate(selectedShift.date) }}</strong>
+        </div>
+        <div>
+          <span>Start time</span>
+          <strong>{{ formatTime(selectedShift.startTime) }}</strong>
+        </div>
+        <div>
+          <span>End time</span>
+          <strong>{{ formatTime(selectedShift.endTime) }}</strong>
+        </div>
+        <div>
+          <span>Break minutes</span>
+          <strong>{{ selectedShift.breakMinutes }} min</strong>
+        </div>
+        <div>
+          <span>Break type</span>
+          <strong>{{ selectedShift.breakType }}</strong>
+        </div>
+        <div>
+          <span>Shift regular hours</span>
+          <strong>{{ formatHours(selectedShift.regularHours) }} hrs</strong>
+        </div>
+        <div>
+          <span>Shift overtime hours</span>
+          <strong>{{ formatHours(selectedShift.overtimeHours) }} hrs</strong>
+        </div>
+        <div>
+          <span>Shift regular pay</span>
+          <strong>{{ formatMoney(selectedShift.regularPay) }}</strong>
+        </div>
+        <div>
+          <span>Shift overtime pay</span>
+          <strong>{{ formatMoney(selectedShift.overtimePay) }}</strong>
+        </div>
+        <div class="total-pay">
+          <span>Shift estimated pay</span>
+          <strong>{{ formatMoney(selectedShift.totalPay) }}</strong>
+        </div>
+        <div>
+          <span>Payment status</span>
+          <strong>{{ selectedShift.paymentStatus }}</strong>
+        </div>
+      </div>
+    </section>
+  </div>
+}

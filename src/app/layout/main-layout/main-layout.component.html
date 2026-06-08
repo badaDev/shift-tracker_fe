@@ -1,0 +1,20 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand-mark">SP</div>
+    <nav aria-label="Primary navigation">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/companies" routerLinkActive="active">Companies</a>
+      <a routerLink="/shifts" routerLinkActive="active">Shifts</a>
+    </nav>
+  </aside>
+
+  <main>
+    <app-topbar />
+    <section class="content">
+      <router-outlet />
+    </section>
+  </main>
+
+  <app-bottom-nav />
+</div>
+

@@ -1,0 +1,116 @@
+<div class="page-stack">
+  <section class="hero-card">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <h2>Your shift picture, beautifully summarized.</h2>
+    </div>
+    <span class="badge badge-success">Live dashboard</span>
+  </section>
+
+  <section class="quick-actions">
+    <a class="action-card" routerLink="/companies">
+      <span>Add Company</span>
+      <strong>Set rates</strong>
+    </a>
+    <a class="action-card" routerLink="/shifts">
+      <span>Add Shift</span>
+      <strong>Log time</strong>
+    </a>
+  </section>
+
+  <section class="card helper-card">
+    <p class="muted">
+      Dashboard totals recalculate overtime weekly per company, based on each company’s weekly
+      overtime threshold.
+    </p>
+  </section>
+
+  @if (isLoading) {
+    <section class="card state-card">
+      <div class="skeleton-list" aria-label="Loading dashboard summary">
+        <span class="skeleton-line short"></span>
+        <span class="skeleton-block"></span>
+        <span class="skeleton-block"></span>
+        <p class="muted">Loading dashboard totals...</p>
+      </div>
+    </section>
+  } @else if (errorMessage) {
+    <section class="card state-card">
+      <p class="form-error">{{ errorMessage }}</p>
+    </section>
+  } @else if (!summary || !hasData) {
+    <section class="card empty-card">
+      <span class="empty-icon">SP</span>
+      <h3>No dashboard data yet</h3>
+      <p class="muted">
+        Add a company and your first shift to see hours, earnings, and payment totals.
+      </p>
+    </section>
+  } @else {
+    <section class="summary-grid">
+      @for (card of summaryCards; track trackCard($index, card)) {
+        <article class="card metric" [class]="'tone-' + card.tone">
+          <span>{{ card.label }}</span>
+          <strong>{{ card.value }}</strong>
+        </article>
+      }
+    </section>
+
+    <section class="card breakdown-card">
+      <div class="section-heading">
+        <h3>Company breakdown</h3>
+        <span class="badge">{{ summary.companyBreakdown.length }} total</span>
+      </div>
+
+      <div class="breakdown-list">
+        @for (company of summary.companyBreakdown; track trackCompany($index, company)) {
+          <article class="breakdown-item">
+            <div>
+              <h4>{{ company.companyName }}</h4>
+              <p class="muted">{{ formatNumber(company.totalHours) }} hrs</p>
+            </div>
+            <div class="money-stack">
+              <strong>{{ formatMoney(company.totalEarnings) }}</strong>
+              <span>{{ formatMoney(company.pendingAmount) }} pending</span>
+              <span>{{ formatMoney(company.paidAmount) }} paid</span>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="card recent-card">
+      <div class="section-heading">
+        <h3>Recent shifts</h3>
+        <span class="badge">Last 5</span>
+      </div>
+
+      @if (!summary.recentShifts.length) {
+        <p class="muted">Recent shifts will appear here once you add them.</p>
+      } @else {
+        <div class="recent-list">
+          @for (shift of summary.recentShifts; track trackRecentShift($index, shift)) {
+            <article class="recent-item">
+              <div>
+                <h4>{{ shift.companyName }}</h4>
+                <p class="muted">
+                  {{ formatDate(shift.date) }} / {{ formatNumber(shift.totalHours) }} hrs
+                </p>
+              </div>
+              <div class="recent-pay">
+                <strong>{{ formatMoney(shift.totalPay) }}</strong>
+                <span
+                  class="badge"
+                  [class.badge-success]="shift.paymentStatus === 'PAID'"
+                  [class.badge-warning]="shift.paymentStatus === 'PENDING'"
+                >
+                  {{ shift.paymentStatus }}
+                </span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

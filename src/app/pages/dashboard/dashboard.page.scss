@@ -1,0 +1,168 @@
+.hero-card {
+  align-items: flex-start;
+  background: var(--navy);
+  border-radius: 1rem;
+  color: white;
+  display: grid;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+.hero-card h2 {
+  font-size: 1.65rem;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 44rem;
+}
+
+.quick-actions,
+.summary-grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+.action-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: 0.35rem;
+  min-height: 5.25rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.action-card span {
+  color: var(--emerald);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.action-card strong {
+  color: var(--navy);
+  font-size: 1.2rem;
+}
+
+.helper-card {
+  background: var(--mint);
+  border-color: #bbf7d0;
+  box-shadow: none;
+}
+
+.metric {
+  display: grid;
+  gap: 0.65rem;
+  min-height: 7rem;
+}
+
+.metric span {
+  color: var(--slate);
+  font-weight: 800;
+}
+
+.metric strong {
+  color: var(--navy);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.tone-navy {
+  background: #eef2ff;
+}
+
+.tone-mint,
+.tone-success {
+  background: var(--mint);
+}
+
+.tone-soft {
+  background: white;
+}
+
+.tone-amber {
+  background: #fffbeb;
+}
+
+.breakdown-card,
+.recent-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.breakdown-list,
+.recent-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.breakdown-item,
+.recent-item {
+  align-items: start;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1fr;
+  padding: 1rem;
+}
+
+h3,
+h4 {
+  color: var(--navy);
+  margin: 0 0 0.25rem;
+}
+
+.money-stack,
+.recent-pay {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+
+.money-stack strong,
+.recent-pay strong {
+  color: var(--navy);
+  font-size: 1.25rem;
+}
+
+.money-stack span {
+  color: var(--slate);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+@media (min-width: 720px) {
+  .hero-card h2 {
+    font-size: 2.45rem;
+  }
+
+  .hero-card {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem;
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .breakdown-item,
+  .recent-item {
+    align-items: center;
+    grid-template-columns: 1fr auto;
+  }
+
+  .money-stack,
+  .recent-pay {
+    justify-items: end;
+  }
+}

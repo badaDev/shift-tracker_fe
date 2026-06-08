@@ -1,0 +1,76 @@
+.shell {
+  min-height: 100vh;
+}
+
+main {
+  min-height: 100vh;
+  padding-bottom: calc(6.75rem + env(safe-area-inset-bottom));
+}
+
+.content {
+  padding: 0.9rem 0.9rem 0;
+}
+
+.sidebar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  main {
+    padding-bottom: 0;
+  }
+
+  .content {
+    margin: 0 auto;
+    max-width: 72rem;
+    padding: 1.25rem 2rem 2.5rem;
+    width: 100%;
+  }
+
+  .sidebar {
+    background: var(--navy);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 100vh;
+    padding: 1.5rem;
+    position: sticky;
+    top: 0;
+  }
+
+  .brand-mark {
+    align-items: center;
+    background: var(--emerald);
+    border-radius: 1.1rem;
+    color: var(--navy);
+    display: grid;
+    font-weight: 900;
+    height: 3rem;
+    place-items: center;
+    width: 3rem;
+  }
+
+  nav {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  a {
+    border-radius: 0.9rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 800;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+  }
+
+  a.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+  }
+}

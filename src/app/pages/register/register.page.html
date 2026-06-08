@@ -1,0 +1,45 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <div class="auth-brand">SP</div>
+    <p class="eyebrow">Start fresh</p>
+    <h1>Create your pay tracking account.</h1>
+    <p class="lede">A clean home for shifts, companies, breaks, and payment status.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field-grid">
+        <label>
+          First name
+          <input formControlName="firstName" type="text" placeholder="Firstname" />
+        </label>
+
+        <label>
+          Last name
+          <input formControlName="lastName" type="text" placeholder="Lastname" />
+        </label>
+      </div>
+
+      <label>
+        Email
+        <input formControlName="email" type="email" placeholder="test@example.com" />
+      </label>
+
+      <label>
+        Password
+        <input formControlName="password" type="password" placeholder="password123" />
+      </label>
+
+      @if (errorMessage) {
+        <p class="form-error">{{ errorMessage }}</p>
+      }
+
+      <button class="button button-primary" type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Creating account...' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="auth-link">
+      Already registered?
+      <a routerLink="/login">Log in</a>
+    </p>
+  </section>
+</main>

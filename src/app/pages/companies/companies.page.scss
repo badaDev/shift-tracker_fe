@@ -1,0 +1,102 @@
+.intro,
+.companies-section {
+  display: grid;
+  gap: 1rem;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 1.65rem;
+  line-height: 1.05;
+  margin: 0.75rem 0 0;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.list-toolbar {
+  align-items: stretch;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.list-toolbar h3 {
+  color: var(--navy);
+  margin: 0 0 0.25rem;
+}
+
+.field-grid,
+.company-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.company-card {
+  display: grid;
+  gap: 1.05rem;
+}
+
+.company-card-header {
+  align-items: start;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr auto;
+}
+
+h3 {
+  color: var(--navy);
+  margin: 0 0 0.25rem;
+}
+
+.key-grid,
+.detail-list {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+.key-grid div,
+.detail-list div {
+  background: var(--mint);
+  border-radius: 0.9rem;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem;
+}
+
+.key-grid span,
+.detail-list span {
+  color: var(--slate);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.key-grid strong,
+.detail-list strong {
+  color: var(--navy);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (min-width: 680px) {
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  .field-grid,
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list-toolbar {
+    align-items: center;
+    grid-template-columns: 1fr auto;
+  }
+
+  .key-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
