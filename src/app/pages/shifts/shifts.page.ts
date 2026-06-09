@@ -36,8 +36,9 @@ export class ShiftsPage {
 
   readonly form = this.formBuilder.nonNullable.group({
     companyId: ['', Validators.required],
-    date: ['', Validators.required],
+    startDate: ['', Validators.required],
     startTime: ['', Validators.required],
+    endDate: ['', Validators.required],
     endTime: ['', Validators.required],
     breakMinutes: [0, [Validators.required, Validators.min(0)]],
     breakType: ['UNPAID' as BreakType, Validators.required],
@@ -198,8 +199,9 @@ export class ShiftsPage {
     this.editingShiftId = shift.id;
     this.form.setValue({
       companyId: shift.companyId,
-      date: this.toDateInput(shift.date),
+      startDate: this.toDateInput(shift.startTime),
       startTime: this.toTimeInput(shift.startTime),
+      endDate: this.toDateInput(shift.endTime),
       endTime: this.toTimeInput(shift.endTime),
       breakMinutes: shift.breakMinutes,
       breakType: shift.breakType,
@@ -318,13 +320,18 @@ export class ShiftsPage {
     return new Intl.DateTimeFormat('en-GB', {
       hour: '2-digit',
       minute: '2-digit',
+      hour12: false,
     }).format(new Date(value));
+  }
+
+  formatDateTime(value: string) {
+    return `${this.formatDate(value)}, ${this.formatTime(value)}`;
   }
 
   private buildPayload(): ShiftPayload | null {
     const value = this.form.getRawValue();
-    const startTime = new Date(`${value.date}T${value.startTime}`);
-    const endTime = new Date(`${value.date}T${value.endTime}`);
+    const startTime = this.combineDateAndTime(value.startDate, value.startTime);
+    const endTime = this.combineDateAndTime(value.endDate, value.endTime);
 
     if (endTime <= startTime) {
       this.errorMessage = 'End time must be after start time.';
@@ -333,7 +340,7 @@ export class ShiftsPage {
 
     return {
       companyId: value.companyId,
-      date: value.date,
+      date: value.startDate,
       startTime: startTime.toISOString(),
       endTime: endTime.toISOString(),
       breakMinutes: value.breakMinutes,
@@ -354,19 +361,34 @@ export class ShiftsPage {
     this.editingShiftId = null;
     this.form.reset({
       companyId: this.companies[0]?.id ?? '',
-      date: '',
+      startDate: '',
       startTime: '',
+      endDate: '',
       endTime: '',
       breakMinutes: 0,
       breakType: 'UNPAID',
     });
   }
 
+  private combineDateAndTime(date: string, time: string) {
+    return new Date(`${date}T${time}:00`);
+  }
+
   private toDateInput(value: string) {
-    return value.slice(0, 10);
+    const date = new Date(value);
+    return [
+      date.getFullYear(),
+      this.padDatePart(date.getMonth() + 1),
+      this.padDatePart(date.getDate()),
+    ].join('-');
   }
 
   private toTimeInput(value: string) {
-    return new Date(value).toISOString().slice(11, 16);
+    const date = new Date(value);
+    return `${this.padDatePart(date.getHours())}:${this.padDatePart(date.getMinutes())}`;
+  }
+
+  private padDatePart(value: number) {
+    return value.toString().padStart(2, '0');
   }
 }

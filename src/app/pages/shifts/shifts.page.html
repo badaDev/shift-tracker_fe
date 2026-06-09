@@ -92,9 +92,10 @@
           <article class="card shift-card">
             <div class="shift-header">
               <div>
-                <span class="date-chip">{{ formatDate(shift.date) }}</span>
+                <span class="date-chip">{{ formatDate(shift.startTime) }}</span>
                 <h3>{{ getCompanyName(shift) }}</h3>
-                <p class="muted">{{ formatHours(shift.totalHours) }} hrs</p>
+                <p class="muted">Start: {{ formatDateTime(shift.startTime) }}</p>
+                <p class="muted">End: {{ formatDateTime(shift.endTime) }}</p>
               </div>
               <span
                 class="badge"
@@ -187,20 +188,20 @@
 
         <div class="field-grid">
           <label>
-            Date
-            <input formControlName="date" type="date" />
+            Start date
+            <input formControlName="startDate" type="date" />
           </label>
 
           <label>
-            Break minutes
-            <input formControlName="breakMinutes" type="number" min="0" step="1" />
+            Start time
+            <input formControlName="startTime" type="time" />
           </label>
         </div>
 
         <div class="field-grid">
           <label>
-            Start time
-            <input formControlName="startTime" type="time" />
+            End date
+            <input formControlName="endDate" type="date" />
           </label>
 
           <label>
@@ -209,13 +210,20 @@
           </label>
         </div>
 
-        <label>
-          Break type
-          <select formControlName="breakType">
-            <option value="UNPAID">Unpaid</option>
-            <option value="PAID">Paid</option>
-          </select>
-        </label>
+        <div class="field-grid">
+          <label>
+            Break minutes
+            <input formControlName="breakMinutes" type="number" min="0" step="1" />
+          </label>
+
+          <label>
+            Break type
+            <select formControlName="breakType">
+              <option value="UNPAID">Unpaid</option>
+              <option value="PAID">Paid</option>
+            </select>
+          </label>
+        </div>
 
         @if (errorMessage) {
           <p class="form-error">{{ errorMessage }}</p>
@@ -253,12 +261,16 @@
 
       <div class="detail-list">
         <div>
-          <span>Date</span>
-          <strong>{{ formatDate(selectedShift.date) }}</strong>
+          <span>Start date</span>
+          <strong>{{ formatDate(selectedShift.startTime) }}</strong>
         </div>
         <div>
           <span>Start time</span>
           <strong>{{ formatTime(selectedShift.startTime) }}</strong>
+        </div>
+        <div>
+          <span>End date</span>
+          <strong>{{ formatDate(selectedShift.endTime) }}</strong>
         </div>
         <div>
           <span>End time</span>
